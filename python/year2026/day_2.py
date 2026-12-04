@@ -27,4 +27,6 @@ def part1(testcase: str):
 
 
 def part2(testcase: str):
-    pass
+    # Sort by index by distance from r in reverse
+    sorted_instructions = sorted(testcase, key=lambda c: count_to_next_color('r', c), reverse=True)
+    return part1(''.join(sorted_instructions))
