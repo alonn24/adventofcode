@@ -6,14 +6,14 @@ This directory contains Python solutions for Advent of Code challenges, organize
 
 ### Installation
 
-1. Install the package in development mode (from repository root):
+1. Install dependencies with [uv](https://docs.astral.sh/uv/) (from repository root):
 
 ```bash
 # Basic installation
-pip install -e .
+uv sync
 
 # With dev tools (autopep8, flake8)
-pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 2. Get your puzzle inputs from Advent of Code:
@@ -28,22 +28,22 @@ pip install -e ".[dev]"
 
 ```bash
 # Run all tests
-pytest
+uv run pytest
 
 # Run specific year
-pytest python/year2024
+uv run pytest python/year2024
 
 # Run specific day
-pytest python/year2024/day_1_test.py
+uv run pytest python/year2024/day_1_test.py
 
 # Run specific test function
-pytest python/year2024/day_1_test.py::test_day1_part1_test_case
+uv run pytest python/year2024/day_1_test.py::test_day1_part1_test_case
 
 # Run with verbose output
-pytest python/year2024 -v
+uv run pytest python/year2024 -v
 
 # Run tests matching a pattern
-pytest python/year2024 -k "part1"
+uv run pytest python/year2024 -k "part1"
 ```
 
 ### Linting
@@ -52,14 +52,13 @@ The project uses flake8 for code quality checks:
 
 ```bash
 # Check for critical errors (syntax errors, undefined names)
-flake8 python/ --count --select=E9,F63,F7,F82 --show-source --statistics
+uv run flake8 python/ --count --select=E9,F63,F7,F82 --show-source --statistics
 
 # Check for all code quality issues
-flake8 python/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+uv run flake8 python/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
-# Auto-fix formatting issues (install autopep8 first)
-pip install autopep8
-autopep8 --in-place --aggressive --aggressive python/**/*.py
+# Auto-fix formatting issues (needs `uv sync --extra dev`)
+uv run autopep8 --in-place --aggressive --aggressive python/**/*.py
 ```
 
 **Common flake8 checks:**
