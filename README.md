@@ -30,17 +30,17 @@ Python solutions are organized in the `python/` directory. See [python/README.md
 
 **Quick Start:**
 ```bash
-# Install package
-pip install -e .
+# Install deps (creates .venv, uses the Python in .python-version)
+uv sync
 
 # Run all tests
-pytest
+uv run pytest
 
 # Run specific year
-pytest python/year2024
+uv run pytest python/year2024
 
 # Run specific day
-pytest python/year2024/day_1_test.py
+uv run pytest python/year2024/day_1_test.py
 ```
 
 **Getting Input Files:**
