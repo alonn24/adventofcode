@@ -1,3 +1,6 @@
+import re
+
+
 def get_match(a: str, b: str):
     res = [x for x in a]
     for x in range(min(len(a), len(b))):
@@ -34,3 +37,9 @@ def get_row_min_instructions(testcase: str):
 def part1(testcase: str):
     minimums = [get_row_min_instructions(x) for x in testcase.splitlines()]
     return sum(minimums)
+
+
+def part2(testcase: str):
+    # join all testcases
+    everything = re.sub(r"[^a-zA-Z?]", "", testcase)
+    return get_row_min_instructions(everything)

@@ -1,4 +1,4 @@
-from python.year2026.day_4 import get_match, get_row_min_instructions, part1
+from python.year2026.day_4 import get_match, get_row_min_instructions, part1, part2
 
 
 def test_get_match():
@@ -32,3 +32,28 @@ def test_part1_real_case():
         testcase = f.read().strip()
         # 563 Too low
         assert part1(testcase) == 7924
+
+
+def test_part2_test_case():
+    testcase = '''rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r'''
+    assert part2(testcase) == 16
+
+
+def test_part2_real_case():
+    with open('inputs/2026/day_4.input.txt') as f:
+        testcase = f.read().strip()
+        # 563 Too low
+        assert part2(testcase) == 1872
