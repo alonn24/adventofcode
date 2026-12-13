@@ -7,7 +7,14 @@ def calc(state: int, opr: str):
         return state // 10
     # [oct] - ot octal
     if opr == 'oct':
-        return int(oct(state)[2:])
+        res = 0
+        mult = 1
+        cur = state
+        while cur != 0:
+            res += (cur % 8) * mult
+            mult *= 10
+            cur //= 8
+        return res
 
     # [*A] - multiply
     if opr[0] == '*':
