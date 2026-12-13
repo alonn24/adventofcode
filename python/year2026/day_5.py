@@ -7,12 +7,7 @@ def calc(state: int, opr: str):
         return state // 10
     # [oct] - ot octal
     if opr == 'oct':
-        res = 0
-        cur = state
-        while cur != 0:
-            res = res * 10 + cur % 8
-            cur = (cur - cur % 8) // 8
-        return int("".join(reversed(str(res))))
+        return int(oct(state)[2:])
 
     # [*A] - multiply
     if opr[0] == '*':
@@ -43,8 +38,9 @@ def permutate(all: list[str], n: int):
 
 
 def part1(testcase: str):
-    result: set[int] = set()
     oprs = re.findall(r"\[([^\]]*)\]", testcase)
+
+    result: set[int] = set()
     permutations = permutate(oprs, 3)
     for p in permutations:
         state = 0
@@ -52,4 +48,26 @@ def part1(testcase: str):
             state = calc(state, opr)
         if state > 0:
             result.add(state)
+    return sum(result)
+
+
+def part2(testcase: str):
+    """
+    Loop detection - its go over each button and press,
+        if the results alrady in the set we ignore.
+        else we add the new number to the set and run again
+    """
+    oprs = re.findall(r"\[([^\]]*)\]", testcase)
+    result: set[int] = {0}
+    found: set[int] = {0}   # start point
+
+    # As long as we have nodes to run on
+    while found:
+        next_found: set[int] = set()
+        for state in found:
+            new_states = [calc(state, opr) for opr in oprs]
+            new_states = [x for x in new_states if x < 10000 and x not in result]
+            next_found.update(new_states)
+            result.update(new_states)
+        found = next_found
     return sum(result)

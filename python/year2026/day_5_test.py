@@ -1,4 +1,4 @@
-from python.year2026.day_5 import calc, part1
+from python.year2026.day_5 import calc, part1, part2
 
 
 def test_calc():
@@ -30,11 +30,18 @@ def test_calc():
 
 
 def test_part1_test_case():
-    testcase = '''[9] [*9] [/2] [1->9] [oct] [bksp]'''
-    assert part1(testcase) == 4268
+    assert part1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
 
 
 def test_part1_real_case():
-    testcase = '''[1->9] [5] [/3] [0->1] [oct] [9] [*7] [bksp] [*9]'''
     # 20168 too low
-    assert part1(testcase) == 21665
+    assert part1("[1->9] [5] [/3] [0->1] [oct] [9] [*7] [bksp] [*9]") == 21665
+
+
+def test_part2_test_case():
+    assert part2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35332647
+
+
+def test_part2_real_case():
+    # 38373223 too low
+    assert part2("[1->9] [5] [/3] [0->1] [oct] [9] [*7] [bksp] [*9]") == 40020712
